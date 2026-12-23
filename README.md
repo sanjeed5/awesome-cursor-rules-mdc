@@ -8,6 +8,18 @@ This project generates Cursor MDC (Markdown Cursor) rule files from a structured
 
 [![Star History Chart](https://api.star-history.com/svg?repos=sanjeed5/awesome-cursor-rules-mdc&type=Date)](https://www.star-history.com/#sanjeed5/awesome-cursor-rules-mdc&Date)
 
+## Official Skills
+
+If a project publishes its own agent skills, use those first. They're maintained by the people who build the tool. Our rules for these tools are being phased out.
+
+- **Frontend and mobile:** [Angular](https://github.com/angular/skills), [React (by Vercel)](https://github.com/vercel-labs/agent-skills), [React Router and Remix](https://github.com/remix-run/react-router), [Svelte](https://github.com/sveltejs/ai-tools), [Redux](https://github.com/reduxjs/redux-toolkit), [Apollo Client and GraphQL operations](https://github.com/apollographql/skills), [shadcn/ui](https://github.com/shadcn-ui/ui), [Material UI](https://github.com/mui/material-ui), [Ant Design](https://github.com/ant-design/antd-skill), [Chakra UI](https://github.com/chakra-ui/chakra-ui), [Expo](https://github.com/expo/skills), [Flutter](https://github.com/flutter/agent-plugins), [Android and Jetpack Compose](https://github.com/android/skills)
+- **Backend and data:** [FastAPI](https://github.com/fastapi/fastapi), [Typer](https://github.com/fastapi/typer), [Laravel](https://github.com/laravel/boost), [Prisma](https://github.com/prisma/skills), [Supabase](https://github.com/supabase/agent-skills), [Firebase](https://github.com/firebase/agent-skills), [MongoDB](https://github.com/mongodb/agent-skills), [Redis](https://github.com/redis/agent-skills), [Elasticsearch](https://github.com/elastic/agent-skills), [Neo4j](https://github.com/neo4j-contrib/neo4j-skills), [Databricks](https://github.com/databricks/databricks-agent-skills), [Snowflake](https://github.com/Snowflake-Labs/snowflake-ai-kit), [Deno](https://github.com/denoland/skills)
+- **Cloud and infrastructure:** [AWS](https://github.com/aws/agent-toolkit-for-aws), [AWS Lambda and Amplify](https://github.com/awslabs/agent-plugins), [Azure](https://github.com/microsoft/azure-skills), [Google Cloud](https://github.com/google/skills), [Cloudflare](https://github.com/cloudflare/skills), [Netlify](https://github.com/netlify/context-and-tools), [Railway](https://github.com/railwayapp/railway-skills), [Docker](https://github.com/docker/skills), [Terraform](https://github.com/hashicorp/agent-skills), [Grafana](https://github.com/grafana/skills), [Datadog](https://github.com/datadog-labs/agent-skills), [Sentry](https://github.com/getsentry/agent-plugin)
+- **AI:** [Anthropic](https://github.com/anthropics/skills), [Hugging Face](https://github.com/huggingface/skills), [LangChain and LangGraph](https://github.com/langchain-ai/langchain-skills), [CrewAI](https://github.com/crewAIInc/skills), [Modal](https://github.com/modal-labs/modal-client)
+- **Auth, payments, testing and other:** [Auth0](https://github.com/auth0/agent-skills), [Clerk](https://github.com/clerk/skills), [Stripe](https://github.com/stripe/ai), [Cypress](https://github.com/cypress-io/ai-toolkit), [Playwright](https://github.com/microsoft/playwright-cli), [Unity](https://github.com/Unity-Technologies/skills), [Hardhat](https://github.com/NomicFoundation/hardhat), [Solidity (OpenZeppelin)](https://github.com/OpenZeppelin/openzeppelin-skills)
+
+Some of these skills live inside a larger repository, so check its README for install steps. Links last checked in December 2026.
+
 ## Features
 
 - Generates comprehensive MDC rule files for libraries
@@ -88,7 +100,7 @@ uv run src/generate_mdc_files.py --library react
 
 ## Adding New Rules
 
-This catalog covers widely used languages, frameworks, libraries and platforms. We don't add product promotion, links to other rule collections, general agent workflow rules, or a second rule for something already covered. To improve an existing rule, edit its file in `rules-mdc/`.
+This catalog covers widely used languages, frameworks, libraries and platforms. We don't add product promotion, links to other rule collections, general agent workflow rules, or a second rule for something already covered. If a tool has its own official skills, we link to them above instead of keeping a separate rule. To improve an existing rule, edit its file in `rules-mdc/`.
 
 To add a library:
 
