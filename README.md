@@ -56,7 +56,7 @@ Run the generator script with:
 uv run src/generate_mdc_files.py
 ```
 
-By default, the script will only process libraries that failed in previous runs.
+By default, the script processes new libraries and any that failed in previous runs.
 
 ### Command-line Options
 
@@ -68,11 +68,12 @@ By default, the script will only process libraries that failed in previous runs.
 - `--workers N`: Set number of parallel workers
 - `--rate-limit N`: Set API rate limit calls per minute
 - `--regenerate-all`: Process all libraries, including previously completed ones
+- `--refresh-exa`: Ignore cached Exa results and fetch fresh ones
 
 ### Examples
 
 ```bash
-# Process failed libraries (default behavior)
+# Process new and failed libraries (default behavior)
 uv run src/generate_mdc_files.py
 
 # Regenerate all libraries
@@ -87,7 +88,9 @@ uv run src/generate_mdc_files.py --library react
 
 ## Adding New Rules
 
-Adding support for new libraries is simple:
+This catalog covers widely used languages, frameworks, libraries and platforms. We don't add product promotion, links to other rule collections, general agent workflow rules, or a second rule for something already covered. To improve an existing rule, edit its file in `rules-mdc/`.
+
+To add a library:
 
 1. **Edit the rules.json file**:
    - Add a new entry to the `libraries` array:
@@ -107,6 +110,8 @@ Adding support for new libraries is simple:
 
 3. **Contribute back**:
    - Test your new rules with real projects
+   - If you wrote the `.mdc` file by hand, also add `"your-library-name": "completed"` to `src/mdc_generation_progress.json` so the generator doesn't overwrite it
+   - Check code examples against the library's official documentation
    - Consider raising a PR to contribute your additions back to the community
 
 ## Configuration
