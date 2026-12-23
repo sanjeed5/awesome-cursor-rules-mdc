@@ -19,7 +19,7 @@ This project generates Cursor MDC (Markdown Cursor) rule files from a structured
 
 ## Prerequisites
 
-- Python 3.8+
+- Python 3.10+
 - [uv](https://github.com/astral-sh/uv) for dependency management
 - API keys for:
   - Exa (for semantic search)

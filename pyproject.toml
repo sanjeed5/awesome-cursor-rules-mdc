@@ -5,7 +5,7 @@ description = "Generate Cursor MDC rule files from a structured JSON file"
 authors = [
     {name = "Sanjeed", email = "hi@sanjeedm.com"},
 ]
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 readme = "README.md"
 license = {text = "MIT"}
 dependencies = [
