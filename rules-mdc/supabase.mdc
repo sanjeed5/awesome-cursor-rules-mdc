@@ -195,7 +195,7 @@ CREATE TABLE sensitive_data (
     user_id uuid references auth.users(id)
 );
 ALTER TABLE sensitive_data ENABLE ROW LEVEL SECURITY;
-CREATE POLICY select_own_secrets ON sensitive_data FOR SELECT USING (auth.uid() = user_id);
+CREATE POLICY select_own_secrets ON sensitive_data FOR SELECT USING ((select auth.uid()) = user_id);
 ```
 
 ### 3.2 Function Security
