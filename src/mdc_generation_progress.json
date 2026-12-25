@@ -239,5 +239,6 @@
   "vue3": "completed",
   "xgboost": "completed",
   "zsh": "completed",
-  "zustand": "completed"
+  "zustand": "completed",
+  "quarkus": "completed"
 }
