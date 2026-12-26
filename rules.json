@@ -361,6 +361,17 @@
       ]
     },
     {
+      "name": "compliance-engineering",
+      "tags": [
+        "security",
+        "compliance",
+        "sbom",
+        "accessibility",
+        "pci-dss",
+        "dmarc"
+      ]
+    },
+    {
       "name": "crewai",
       "tags": [
         "ai",
