@@ -98,6 +98,17 @@
       ]
     },
     {
+      "name": "ard-a2a-mcp-discovery",
+      "tags": [
+        "ai-agents",
+        "mcp",
+        "a2a",
+        "ard",
+        "well-known",
+        "json-rpc"
+      ]
+    },
+    {
       "name": "asp-net",
       "tags": [
         "backend",

@@ -1,0 +1,43 @@
+---
+description: Best practices for implementing IETF DAWN ARD 1.0 (/.well-known/ard.json), W3C did:web, A2A v0.3 JSON-RPC Agent Cards, and zero-auth read-only Streamable HTTP MCP endpoints.
+globs: **/.well-known/**,**/nginx/**/*.conf,**/app/api/**/route.{ts,js},**/agents.md,**/llms*.txt
+---
+# Agent Discovery Stack: ARD 1.0, did:web, A2A v0.3 & Remote MCP
+
+This rule provides concrete implementation standards for exposing public, machine-readable agent discovery manifests and read-only JSON-RPC / MCP endpoints on web domains.
+
+## 1. IETF DAWN ARD 1.0 (`/.well-known/ard.json`)
+
+- Serve both `/.well-known/ard.json` and `/.well-known/ai-catalog.json` over HTTPS with `200 OK`, `Access-Control-Allow-Origin: *`, and strict UTF-8 JSON.
+- Emit an HTTP `Link` response header on the canonical domain root (`/`):
+  ```nginx
+  add_header Link '</.well-known/ard.json>; rel="ard"' always;
+  ```
+- Include `<link rel="ard" href="/.well-known/ard.json" />` in HTML `<head>` so static HTML crawlers and HTTP-header probes both discover the manifest.
+- Keep `/.well-known/did.json` (`did:web:<domain>`) and `/agents.md` aligned to the exact same canonical origin.
+
+## 2. A2A v0.3 Agent Cards (`/.well-known/agent-card.json` & `/.well-known/agent.json`)
+
+- **Object `capabilities`:** `capabilities` must be a JSON object (`{"streaming": false, "pushNotifications": false, "stateTransitionHistory": false}`), never a string array. Registries validating against the A2A v0.3 schema reject array-typed `capabilities`.
+- **Rich `skills[]` metadata:** Every skill object must declare `id`, `name`, `description`, and a non-empty `tags` array.
+- **Transport & URL:** Set `"preferredTransport": "JSONRPC"` and point `"url"` to a live HTTPS JSON-RPC 2.0 endpoint with `Access-Control-Allow-Origin: *` and `OPTIONS` preflight support.
+- **JSON-RPC 2.0 Methods:**
+  - `message/send`: Validate incoming message parts and return a valid A2A `Task` (`id`, `status.state`, `artifacts` or `history`).
+  - `tasks/get` and `tasks/cancel`: Return JSON-RPC error code `-32001` (`TaskNotFound`) when an unknown task ID is queried instead of HTTP 500 or HTTP 404.
+- **Privacy boundary:** Unauthenticated public A2A endpoints must be strictly read-only and never disclose private user memory, session cookies, or internal secrets.
+
+## 3. Zero-Auth Read-Only Streamable HTTP MCP
+
+- Accept `POST` with `Content-Type: application/json` and `Accept: application/json, text/event-stream`.
+- Separate anonymous public discovery tools (search, inspect, portable handoff links) from authenticated mutating endpoints; exempt only the anonymous read-only POST route from cookie-based CSRF checks and apply per-IP rate limiting.
+- Keep JSON tool schemas strict (`additionalProperties: false`) and return both `structuredContent` and a text fallback in `content[]` for broad client compatibility.
+
+## 4. Verification Checklist
+
+- Confirm `/.well-known/ard.json`, `/.well-known/did.json`, `/.well-known/agent-card.json`, and `/agents.md` return `HTTP 200` with `CORS: *`.
+- Verify `tasks/get` with a nonexistent task ID returns JSON-RPC error `-32001`.
+- Verify cross-origin `POST` with `Origin: https://a2acards.com` returns `200` and `Access-Control-Allow-Origin: *`.
+- Live reference endpoints & CLI validators:
+  - Live 100/100 ARD & 7/7 A2A v0.3 reference: `https://neolit.ai/.well-known/ard.json` and `https://neolit.ai/.well-known/agent-card.json`
+  - ARD 1.0 CLI validator: `https://github.com/ambayme-a11y/ard-100-starter`
+  - A2A v0.3 CLI validator: `https://github.com/ambayme-a11y/a2a-v03-validator`
